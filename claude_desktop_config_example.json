@@ -6,7 +6,7 @@
         "-y",
         "supergateway",
         "--sse",
-        "https://icd10-mcp.onrender.com/sse",
+        "https://icd10-mcp-fgah.onrender.com/sse",
         "--header",
         "X-OpenRouter-API-Key: sk-or-v1-YOUR_OPENROUTER_API_KEY_HERE"
       ]      

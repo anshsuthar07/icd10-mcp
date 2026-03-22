@@ -200,7 +200,7 @@ This server can be integrated with any MCP-compatible AI agent or application. B
 
 ### A. Claude Desktop (Remote Hosted Server)
 
-Connect Claude Desktop to the hosted server at `https://icd10-mcp.onrender.com/sse` using the `supergateway` bridge.
+Connect Claude Desktop to the hosted server at `https://icd10-mcp-fgah.onrender.com/sse` using the `supergateway` bridge.
 
 **Step 1:** Copy the configuration from `claude_desktop_config_example.json`:
 
@@ -213,7 +213,7 @@ Connect Claude Desktop to the hosted server at `https://icd10-mcp.onrender.com/s
         "-y",
         "supergateway",
         "--sse",
-        "https://icd10-mcp.onrender.com/sse",
+        "https://icd10-mcp-fgah.onrender.com/sse",
         "--header",
         "X-OpenRouter-API-Key: sk-or-v1-YOUR_OPENROUTER_API_KEY_HERE"
       ]      
@@ -238,7 +238,7 @@ Connect Claude Desktop to the hosted server at `https://icd10-mcp.onrender.com/s
 **How it works:**
 - `supergateway` is an NPM package that bridges SSE (Server-Sent Events) to stdio
 - Your OpenRouter API key is sent in the `X-OpenRouter-API-Key` header with each request
-- The hosted server at `https://icd10-mcp.onrender.com/sse` handles the requests
+- The hosted server at `https://icd10-mcp-fgah.onrender.com/sse` handles the requests
 - No need to run anything locally — the server is always available
 
 ### B. LangGraph Agent
@@ -304,7 +304,7 @@ async def code_note_node(state: AgentState):
     """Node that calls the ICD-10 MCP server."""
     client = MultiServerMCPClient({
         "icd10-mcp": {
-            "url": "https://icd10-mcp.onrender.com/sse",
+            "url": "https://icd10-mcp-fgah.onrender.com/sse",
             "transport": "sse",
             "headers": {"X-OpenRouter-API-Key": "sk-or-v1-YOUR_KEY"}
         }
@@ -334,7 +334,7 @@ app = workflow.compile()
 Call the MCP server directly via HTTP/SSE from any programming language.
 
 **Server Details:**
-- **Base URL:** `https://icd10-mcp.onrender.com`
+- **Base URL:** `https://icd10-mcp-fgah.onrender.com`
 - **SSE Endpoint:** `GET /sse` (for MCP protocol connection)
 - **Messages Endpoint:** `POST /messages/` (for tool calls)
 - **Health Check:** `GET /health`
@@ -346,7 +346,7 @@ Call the MCP server directly via HTTP/SSE from any programming language.
 import requests
 import json
 
-MCP_SERVER_URL = "https://icd10-mcp.onrender.com"
+MCP_SERVER_URL = "https://icd10-mcp-fgah.onrender.com"
 OPENROUTER_API_KEY = "sk-or-v1-YOUR_KEY"
 
 # Health check
@@ -404,7 +404,7 @@ print(json.dumps(result, indent=2))
 #### JavaScript Example (using `fetch`):
 
 ```javascript
-const MCP_SERVER_URL = "https://icd10-mcp.onrender.com";
+const MCP_SERVER_URL = "https://icd10-mcp-fgah.onrender.com";
 const OPENROUTER_API_KEY = "sk-or-v1-YOUR_KEY";
 
 // Health check
@@ -463,7 +463,7 @@ fetch(`${MCP_SERVER_URL}/messages/`, {
 Any MCP-compatible client can connect to this server using SSE (Server-Sent Events) transport.
 
 **Connection Details:**
-- **URL:** `https://icd10-mcp.onrender.com/sse`
+- **URL:** `https://icd10-mcp-fgah.onrender.com/sse`
 - **Transport:** SSE (Server-Sent Events)
 - **Required Header:** `X-OpenRouter-API-Key: sk-or-v1-YOUR_OPENROUTER_API_KEY`
 - **Tools Available:** `code_clinical_note`, `search_icd10`
@@ -475,7 +475,7 @@ import requests
 
 # Connect to SSE endpoint
 response = requests.get(
-    "https://icd10-mcp.onrender.com/sse",
+    "https://icd10-mcp-fgah.onrender.com/sse",
     headers={"X-OpenRouter-API-Key": "sk-or-v1-YOUR_KEY"},
     stream=True
 )
